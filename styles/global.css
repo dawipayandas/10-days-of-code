@@ -1,33 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 * {
-  font-family: 'Lato', sans-serif !important; 
+  font-family: 'Inter', sans-serif !important; 
 }
 
 :root {
-  --ff: "Lato", sans-serif;
-  --fc-primary: #f2dcdc; /* Light variation of the new color */
-  --fc-blue: #ffffff; /* Keeps text contrast with darker colors */
+  --ff: "Inter", sans-serif;
+  --fc-primary: #ffe0f0; /* Pink-tinted white for text */
+  --fc-blue: #ff1493; /* Deep pink for accents */
+  --fc-gold: #ff1493; /* Deep pink accent */
+  --fc-yellow: #ff66cc; /* Light pink */
   --fs-small: 1rem;
   --fs-large: 3.9rem;
-  --bg: #9e3a3a;
-  --bg-dark: #220c0c;
+  --bg: #2d1a3d; /* Dark purple-black */
+  --bg-dark: #1a0a1e; /* Very dark purple */
   --bg-grad: linear-gradient(
     90deg,
-    #9e3a3a 0%, /* Base red tone */
-    #f45b5b 100% /* Slightly lighter red for gradient effect */
+    #ff1493 0%, /* Deep pink */
+    #9d4edd 50%, /* Purple */
+    #ff66cc 100% /* Light pink */
   );
-
+  --neon-pink: #ff1493;
+  --neon-light-pink: #ff66cc;
+  --neon-purple: #9d4edd;
+  --electric-purple: #9d4edd;
+  --medium-violet-red: #ff66cc;
+  --deep-pink: #ff1493;
   
 	/*========== Colors for projects==========*/
 	/*Color mode HSL(hue, saturation, lightness)*/
 	--white-color: #fff;
 	--black-color: hsl(210, 12%, 15%);
-	--body-color: hsl(210, 16%, 12%);
-	--container-color: hsl(210, 24%, 8%);
+	--body-color: hsl(210, 70%, 8%);
+	--container-color: hsl(210, 60%, 10%);
 	/*========== Font and typography ==========*/
 	/*.5rem = 8px | 1rem = 16px ...*/
-	--body-font: "Poppins", sans-serif;
+	--body-font: "Inter", sans-serif;
 	--h2-font-size: 1.25rem;
 	--normal-font-size: 0.938rem;
 }
@@ -55,7 +63,7 @@
 }
 
 .grad-bg-text:hover {
-  filter: brightness(150%) drop-shadow(5px 5px 10px #f45b5b); /* Matching the lighter gradient tone */
+  filter: brightness(150%) drop-shadow(5px 5px 10px #ff1493);
 }
 
 a {
@@ -84,8 +92,42 @@ html {
 }
 
 .background {
-  background: #220c0c; /* Darker shade to complement the new scheme */
-  height: 100vh; /* Adjust to your needs */
+  background: #1a0a1e;
+  background-image: 
+    /* Diagonal pattern */
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 80px,
+      rgba(255, 20, 147, 0.02) 80px,
+      rgba(255, 20, 147, 0.02) 160px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 80px,
+      rgba(255, 20, 147, 0.02) 80px,
+      rgba(255, 20, 147, 0.02) 160px
+    ),
+    /* Ambient glow */
+    radial-gradient(ellipse at 30% 20%, rgba(255, 20, 147, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(255, 20, 147, 0.04) 0%, transparent 50%);
+  min-height: 100vh;
+  position: relative;
+}
+
+.background::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 25% 30%, rgba(255, 20, 147, 0.04) 0%, transparent 30%),
+    radial-gradient(circle at 75% 70%, rgba(255, 20, 147, 0.04) 0%, transparent 30%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .time {
@@ -106,16 +148,53 @@ html {
   width: 90%;
   border-radius: 1.2em;
   z-index: 30000;
-  border: 1px solid rgba(255, 255, 255, 0.123);
+  border: 1px solid rgba(255, 20, 147, 0.3);
   backdrop-filter: blur(27px);
-  background: url("../assets/Images/navchange.png") rgba(158, 58, 58, 0.045) 10% / cover no-repeat;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.298);
+  background: rgba(45, 26, 61, 0.6);
+  box-shadow: 0 1px 2px 0 rgba(255, 20, 147, 0.2),
+              0 0 20px rgba(255, 20, 147, 0.1),
+              0 0 40px rgba(255, 20, 147, 0.05);
+  animation: navGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes navGlow {
+  from {
+    box-shadow: 0 1px 2px 0 rgba(255, 20, 147, 0.2),
+                0 0 20px rgba(255, 20, 147, 0.1),
+                0 0 40px rgba(255, 20, 147, 0.05);
+  }
+  to {
+    box-shadow: 0 1px 2px 0 rgba(255, 20, 147, 0.3),
+                0 0 25px rgba(255, 20, 147, 0.15),
+                0 0 50px rgba(255, 20, 147, 0.08);
+  }
 }
 
 .tdoctitle {
   font-size: 30px;
   font-style: normal;
-  font-weight: 600;
+  font-weight: 700;
+  color: #ff1493;
+  text-shadow: 0 0 10px rgba(255, 20, 147, 0.8),
+               0 0 20px rgba(255, 20, 147, 0.5),
+               0 0 30px rgba(255, 20, 147, 0.3),
+               0 0 40px rgba(255, 102, 204, 0.2);
+  animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  from {
+    text-shadow: 0 0 10px rgba(255, 20, 147, 0.8),
+                 0 0 20px rgba(255, 20, 147, 0.5),
+                 0 0 30px rgba(255, 20, 147, 0.3),
+                 0 0 40px rgba(255, 102, 204, 0.2);
+  }
+  to {
+    text-shadow: 0 0 15px rgba(255, 20, 147, 1),
+                 0 0 30px rgba(255, 20, 147, 0.6),
+                 0 0 45px rgba(255, 20, 147, 0.4),
+                 0 0 60px rgba(255, 102, 204, 0.3);
+  }
 }
 
 .logo {
@@ -159,10 +238,10 @@ html {
   color: var(--text-color);
   text-align: center;
   padding: 0.5em 0.5em;
-  color: #f2dcdc; /* New default text color */
+  color: #e0f7ff; /* Cyan-tinted white */
   position: relative;
   text-decoration: none;
-  transition: color 0.3s ease, transform 0.3s ease;
+  transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
 }
 
 /* Add the underline effect */
@@ -173,6 +252,7 @@ html {
   bottom: 0;
   left: 0;
   background-color: var(--fc-blue);
+  box-shadow: 0 0 10px var(--fc-blue);
   transform: scaleY(0);
   transform-origin: top left;
   transition: transform 0.3s ease;
@@ -181,6 +261,7 @@ html {
 /* Define the hover effect */
 .title a:hover {
   color: var(--fc-blue); /* Hover text color */
+  text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
 }
 
 /* Adjust the underline width on hover */
